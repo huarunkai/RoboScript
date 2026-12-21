@@ -74,14 +74,17 @@ def pair_up(
     unpaired: dict[str, list[str]] = {"baseline": [], "rsi": []}
     for arm, episodes in sides.items():
         found: dict[tuple[str, int], bool] = {}
+        seen: set[tuple[str, int]] = set()
         for e in episodes:
-            if (e.task, e.seed) in found:
+            key = (e.task, e.seed)
+            if key in seen:
                 raise ValueError(f"{arm}: {e.task} seed {e.seed} evaluated twice")
+            seen.add(key)
             if e.success is None:
                 why = "voided (A-prime)" if e.voided else "lost to the infrastructure"
                 unpaired[arm].append(f"{e.task}@{e.seed}: {why}")
             else:
-                found[(e.task, e.seed)] = e.success
+                found[key] = e.success
         outcome[arm] = found
     both = sorted(set(outcome["baseline"]) & set(outcome["rsi"]))
     for arm, other in (("baseline", "rsi"), ("rsi", "baseline")):

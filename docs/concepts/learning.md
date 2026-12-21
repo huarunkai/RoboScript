@@ -58,6 +58,8 @@ A Task Memory is Markdown (TASK, OBJECTS, WORKFLOW, LESSONS, NOTES, SCRATCH) plu
 
 `rsi` attaches to any method's evaluation. A reflector reads evaluation records and writes an RSI document (rules and traps). The next evaluation reads that document beside the Memory. Rounds are capped in edits (8/5/3 for GLOBAL, 4/3/2 per task) and compared with McNemar's test on paired episodes.
 
+The round report expects one final record per task and seed in each arm, not one record per retry. A voided or lost episode is listed as unpaired. Its task and seed still count for duplicate detection within that arm.
+
 ## Demonstrations
 
 A demonstration package holds the instruction, keyframes, keypoint tables, frames and an optional ground-truth layer. `demos.selection` ranks expert episodes offline; one is chosen per task before learning. The keypoint referee guards against skipped steps: a pass needs official success plus required keypoints reached in order.

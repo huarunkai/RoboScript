@@ -51,6 +51,14 @@ def test_pairs_by_seed_and_the_unpaired() -> None:
         pair_up(arm("a", [True]) * 2, [])
 
 
+@pytest.mark.parametrize("voided", [False, True])
+@pytest.mark.parametrize("second", [None, False, True])
+def test_duplicate_seed_after_a_missing_outcome(voided: bool, second: bool | None) -> None:
+    repeated = arm("a", [None], voided=voided) + arm("a", [second])
+    with pytest.raises(ValueError, match="rsi: a seed 200000 evaluated twice"):
+        pair_up(arm("a", [True]), repeated)
+
+
 def test_the_report_lists_harmed_tasks_first() -> None:
     baseline = arm("hurt", [True, True, True, False]) + arm("fine", [False, False])
     rsi = arm("hurt", [False, False, True, False]) + arm("fine", [True, False])
